@@ -1,0 +1,31 @@
+{
+  "name": "authpay-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-dependency MCP server & CLI that audits, scaffolds, and verifies authentication, Stripe/Lemon Squeezy/Paddle billing webhooks, and offline Ed25519 licensing in one click.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tidalwild/authpay-mcp.git"
+  },
+  "bin": {
+    "authpay-mcp": "./bin/authpay-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node ./bin/authpay-mcp.mjs serve",
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "auth",
+    "stripe",
+    "billing",
+    "webhooks",
+    "ed25519",
+    "licensing",
+    "developer-tools"
+  ]
+}
