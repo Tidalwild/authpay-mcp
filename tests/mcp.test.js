@@ -65,7 +65,29 @@ test('MCP stdio server responds to initialize, tools/list (7 tools), and all 7 t
     const doc = parse(8);
     assert.equal(doc.ok, true);
     assert.equal(doc.max_score, 10);
-    assert.ok(doc.score >= 6);
+    assert.ok(doc.score >= 8);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('authpay_doctor scores 10/10 for complete zero-dep magic-link + stripe setup', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'authpay-10-'));
+  try {
+    fs.writeFileSync(path.join(tmp, 'package.json'), JSON.stringify({ name: 'zero-dep-app', type: 'module' }));
+    fs.writeFileSync(path.join(tmp, '.gitignore'), '.env\n');
+    fs.writeFileSync(path.join(tmp, '.env.example'), 'STRIPE_WEBHOOK_SECRET=\n');
+    fs.writeFileSync(path.join(tmp, 'README.md'), '# Zero Dep App\n');
+    await runMcpSession([
+      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'authpay_scaffold_auth', arguments: { provider: 'magic-link', dir: tmp, write: true } } },
+      { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'authpay_scaffold_billing', arguments: { provider: 'stripe', dir: tmp, write: true } } },
+    ]);
+    const replies = await runMcpSession([
+      { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'authpay_doctor', arguments: { dir: tmp } } },
+    ]);
+    const doc = JSON.parse(replies[0].result.content[0].text);
+    assert.equal(doc.score, 10, JSON.stringify(doc.checks, null, 2));
+    assert.equal(doc.ready_for_production, true);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

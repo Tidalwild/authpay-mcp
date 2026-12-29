@@ -92,6 +92,18 @@ export function auditProject(dirInput = '.') {
     if (/seenEvents|event\.id|idempotenc|processed_events/i.test(body)) {
       hasIdempotency = true;
     }
+    if (/issueMagicToken|verifyMagicToken|createSessionCookie|magic-link/i.test(body) && !detectedAuth.includes('magic-link')) {
+      detectedAuth.push('magic-link');
+    }
+    if (/verifyStripeSignature|verifyStripeWebhook|handleStripeWebhook|stripe-signature/i.test(body) && !detectedBilling.includes('stripe')) {
+      detectedBilling.push('stripe');
+    }
+    if (/handleLemonWebhook/i.test(body) && !detectedBilling.includes('lemon-squeezy')) {
+      detectedBilling.push('lemon-squeezy');
+    }
+    if (/handlePaddleWebhook/i.test(body) && !detectedBilling.includes('paddle')) {
+      detectedBilling.push('paddle');
+    }
     const nonComment = body
       .split(/\r?\n/)
       .filter((line) => !/^\s*(\/\/|#|\/\*|\*)/.test(line))

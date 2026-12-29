@@ -1,6 +1,6 @@
 {
   "name": "authpay-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Zero-dependency MCP server & CLI that audits, scaffolds, and verifies authentication, Stripe/Lemon Squeezy/Paddle billing webhooks, and offline Ed25519 licensing in one click.",
   "license": "Apache-2.0",

@@ -2,7 +2,7 @@
 import { TOOL_DEFINITIONS, callTool, envChecklist, runDoctor } from '../src/tools.mjs';
 import { verifyWebhookSignature } from '../src/crypto.mjs';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const SERVER_INFO = { name: 'authpay-mcp', version: VERSION };
 
 function argVal(args, flag) {
